@@ -1,0 +1,23 @@
+# Lightbox Maker
+
+3D-printable backlit LED lightbox and signage generator for SolidCraft. Creates separate printable shell and diffuser faceplate bodies ready for multi-color filament printing.
+
+![Lightbox Maker overview](images/workshop-card.png)
+
+## Commands
+
+| Command | Purpose |
+| --- | --- |
+| **Lettering Lightbox** | Backlit signage housing with custom lettering, font picker, rear cable notch, and separate diffuser faceplate |
+| **Shape Lightbox** | Parametric hexagon, octagon, round, or rounded-square lightbox shell + faceplate |
+| **Sketch Lightbox** | Turns any selected closed sketch profile into a two-part printable lightbox shell and faceplate |
+| **LED Strip Clip Rail** | Snap-in mounting channel with retention lips for 5–22 mm LED strips |
+| **Edit Last Lightbox** | Reopens the last Lightbox Maker dialog pre-filled with your previous parameters |
+
+## Requirements
+
+- SolidCraft 0.70.0 or newer
+
+## License
+
+Dual-licensed under MIT OR Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE`).

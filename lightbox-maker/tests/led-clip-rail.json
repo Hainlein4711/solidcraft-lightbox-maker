@@ -1,0 +1,23 @@
+{
+  "entry": "led-clip-rail",
+  "description": "Build a 120 mm LED strip clip rail with 3 retainer pairs and mounting holes.",
+  "params": {
+    "length_mm": 120,
+    "strip_width_mm": 10,
+    "wall_mm": 2.0,
+    "clip_height_mm": 6,
+    "clip_count": 3
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "bodies": [
+        {
+          "closed": true,
+          "bbox": { "min": [0, 0, 0], "max": [120, 14, 8] }
+        }
+      ]
+    },
+    "tolerance": 0.5
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "lightbox-maker",
+  "name": "Lightbox Maker",
+  "kind": "plugin",
+  "version": "0.1.0",
+  "licence": "Apache-2.0",
+  "min_app_version": "0.70.0",
+  "summary": "3D-printable backlit LED lightbox and signage generator: multi-part shells, snap-fit faceplates, raised lettering, custom profile enclosures, and LED clip rails.",
+  "description": "README.md",
+  "category": "3d-printing",
+  "tags": [
+    "3d-printing",
+    "printable",
+    "filament",
+    "lightbox",
+    "lettering",
+    "signage",
+    "led",
+    "backlit"
+  ],
+  "permissions": [],
+  "files": [
+    {
+      "asset": "lightbox-maker-0.1.0.zip",
+      "role": "package"
+    },
+    {
+      "path": "images/workshop-card.png",
+      "role": "image"
+    },
+    {
+      "path": "images/text-lightbox.png",
+      "role": "image"
+    },
+    {
+      "path": "images/shape-lightbox.png",
+      "role": "image"
+    },
+    {
+      "path": "images/sketch-lightbox.png",
+      "role": "image"
+    },
+    {
+      "path": "images/led-clip-rail.png",
+      "role": "image"
+    }
+  ]
+}

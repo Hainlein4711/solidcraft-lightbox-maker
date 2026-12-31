@@ -1,0 +1,22 @@
+{
+  "entry": "sketch-lightbox",
+  "design": "sample-sketch.sc",
+  "description": "Turn a selected closed sketch profile into a lightbox shell and faceplate.",
+  "params": {
+    "profiles": [{ "type": "profile", "sketch": "Sketch1" }],
+    "depth_mm": 30,
+    "wall_mm": 2.4,
+    "back_mm": 2.0,
+    "face_mm": 1.2
+  },
+  "expect": {
+    "model": {
+      "body_count": 2,
+      "bodies": [
+        { "closed": true },
+        { "closed": true }
+      ]
+    },
+    "tolerance": 0.5
+  }
+}

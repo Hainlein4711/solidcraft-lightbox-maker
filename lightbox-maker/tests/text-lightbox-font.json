@@ -1,0 +1,26 @@
+{
+  "entry": "text-lightbox",
+  "description": "Build a 180x80 mm GLOW lettering lightbox shell and diffuser faceplate.",
+  "params": {
+    "lettering": "GLOW",
+    "font_size_mm": 40,
+    "width_mm": 180,
+    "height_mm": 80,
+    "depth_mm": 32,
+    "wall_mm": 2.4,
+    "back_mm": 2.0,
+    "face_mm": 1.2,
+    "corner_radius_mm": 10,
+    "cable_slot_mm": 6
+  },
+  "expect": {
+    "model": {
+      "body_count": 2,
+      "bodies": [
+        { "closed": true },
+        { "closed": true }
+      ]
+    },
+    "tolerance": 0.5
+  }
+}
