@@ -6,7 +6,7 @@
   "version": "0.1.0",
   "licence": "Apache-2.0",
   "min_app_version": "0.70.0",
-  "summary": "3D-printable backlit LED lightbox and signage generator: multi-part shells, snap-fit faceplates, raised lettering, custom profile enclosures, and LED clip rails.",
+  "summary": "3D-printable backlit LED lightbox generator: multi-part shells, diffuser faceplates, raised lettering, custom profile housings, and LED clip rails.",
   "description": "README.md",
   "category": "hobby",
   "tags": [
