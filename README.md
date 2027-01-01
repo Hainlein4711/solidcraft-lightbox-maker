@@ -4,6 +4,12 @@
 
 ![Lightbox Maker overview](images/workshop-card.png)
 
+## Demo
+
+![Lightbox & LED Sign Maker Demo](images/demo.gif)
+
+[Watch Full HD Demo (MP4)](images/demo.mp4)
+
 ## Commands
 
 | Command | Purpose |
