@@ -456,3 +456,57 @@ pub fn sketch_reply(r: &SketchLightboxRequest, names: &[String]) -> Value {
         "depth_mm": round(r.depth_mm),
     })
 }
+
+pub fn dialog_patches(entry: &str, values: &Value, saved_wall: Option<f64>) -> Value {
+    let mut patched = values.clone();
+    if patched.get("wall_mm").is_none()
+        && let Some(w) = saved_wall
+        && let Some(obj) = patched.as_object_mut()
+    {
+        obj.insert("wall_mm".into(), json!(w));
+    }
+
+    let mut out = match entry {
+        "text-lightbox" => {
+            let Ok(r) = text_request(&patched) else {
+                return json!({});
+            };
+            let perim = 2.0 * (r.width_mm + r.height_mm - 2.0 * r.wall_mm).max(20.0);
+            let leds = ((perim / 1000.0) * 60.0).ceil() as usize;
+            let watts = (leds as f64) * 0.24;
+            json!({
+                "depth_mm": {
+                    "hint": format!(
+                        "LED perimeter: {:.0} mm (~{} LEDs @ 60/m) | Est. {:.1} W ({:.2} A @ 5V)",
+                        perim, leds, watts, watts / 5.0
+                    )
+                }
+            })
+        }
+        "shape-lightbox" => {
+            let Ok(r) = shape_request(&patched) else {
+                return json!({});
+            };
+            let perim = std::f64::consts::PI * (r.size_mm - 2.0 * r.wall_mm).max(20.0);
+            let leds = ((perim / 1000.0) * 60.0).ceil() as usize;
+            let watts = (leds as f64) * 0.24;
+            json!({
+                "depth_mm": {
+                    "hint": format!(
+                        "LED perimeter: {:.0} mm (~{} LEDs @ 60/m) | Est. {:.1} W ({:.2} A @ 5V)",
+                        perim, leds, watts, watts / 5.0
+                    )
+                }
+            })
+        }
+        _ => json!({}),
+    };
+
+    if let Some(w) = saved_wall
+        && (1.2..=6.0).contains(&w)
+        && let Some(obj) = out.as_object_mut()
+    {
+        obj.insert("wall_mm".into(), json!({ "default": w }));
+    }
+    out
+}

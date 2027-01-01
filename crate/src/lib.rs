@@ -7,10 +7,11 @@ mod lightbox;
 
 #[cfg(target_arch = "wasm32")]
 mod component {
-    wit_bindgen::generate!({ path: "wit", world: "command-plugin" });
+    wit_bindgen::generate!({ path: "wit", world: "command-dialog-plugin" });
 
     use craft::plugin::types::{FieldFailure, PluginError};
-    use craft::plugin::{commands, forms, storage};
+    use craft::plugin::{commands, forms, storage, user_storage};
+    use exports::craft::plugin::dialog_provider;
     use exports::craft::plugin::entry::Guest;
     use serde_json::{Value, json};
 
@@ -42,9 +43,25 @@ mod component {
                         false,
                         false,
                     );
+                    if let Some(w) = params.get("wall_mm").and_then(Value::as_f64) {
+                        let _ = user_storage::set("wall_mm", &json!(w).to_string());
+                    }
                 }
             }
             result
+        }
+    }
+
+    impl dialog_provider::Guest for Plugin {
+        fn update_fields(entry: String, values: String) -> Result<String, PluginError> {
+            let parsed: Value =
+                serde_json::from_str(&values).map_err(|e| invalid("values", e.to_string()))?;
+            let saved_wall = user_storage::get("wall_mm")
+                .ok()
+                .flatten()
+                .and_then(|s| serde_json::from_str::<Value>(&s).ok())
+                .and_then(|v| v.as_f64());
+            Ok(lightbox::dialog_patches(&entry, &parsed, saved_wall).to_string())
         }
     }
 
@@ -238,5 +255,14 @@ mod tests {
         let steps = led_rail::steps(&req, 0.0);
         // 1 base + 2 walls + 3*2 lips + 2 holes = 11
         assert_eq!(steps.len(), 11);
+    }
+
+    #[test]
+    fn dialog_hook_estimates_led_count_and_power() {
+        let patch = lightbox::dialog_patches("text-lightbox", &json!({}), Some(2.8));
+        let hint = patch["depth_mm"]["hint"].as_str().unwrap();
+        assert!(hint.contains("LEDs"));
+        assert!(hint.contains("5V"));
+        assert_eq!(patch["wall_mm"]["default"], 2.8);
     }
 }

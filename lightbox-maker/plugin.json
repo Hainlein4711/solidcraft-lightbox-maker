@@ -1,13 +1,15 @@
 {
   "id": "lightbox-maker",
   "name": "Lightbox Maker",
-  "version": "0.1.0",
-  "min_host_version": "0.70.0",
-  "description": "3D-printable backlit LED lightbox and signage generator: multi-part shells, snap-fit faceplates, raised lettering, custom profile enclosures, and LED clip rails.",
+  "version": "0.2.0",
+  "min_host_version": "0.75.0",
+  "description": "3D-printable backlit LED lightbox and signage generator with live LED strip & power estimation: multi-part shells, snap-fit faceplates, raised lettering, custom profile enclosures, and LED clip rails.",
   "capabilities": [
     "commands@0.2",
     "forms@0.1",
-    "storage@0.1"
+    "storage@0.1",
+    "user-storage@0.1",
+    "dialog@0.1"
   ],
   "runtime": {
     "module": "lightbox-maker.wasm",
@@ -42,6 +44,7 @@
       {
         "name": "text-lightbox",
         "effect": "edit",
+        "dialog_hook": true,
         "input_schema": {
           "type": "object",
           "title": "Lettering Lightbox",
@@ -151,6 +154,7 @@
       {
         "name": "shape-lightbox",
         "effect": "edit",
+        "dialog_hook": true,
         "input_schema": {
           "type": "object",
           "title": "Shape Lightbox",

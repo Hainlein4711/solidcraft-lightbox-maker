@@ -16,7 +16,7 @@
 
 ## Requirements
 
-- SolidCraft 0.70.0 or newer
+- SolidCraft 0.75.0 or newer
 
 ## License
 
