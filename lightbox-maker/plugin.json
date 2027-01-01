@@ -1,7 +1,7 @@
 {
   "id": "lightbox-maker",
   "name": "Lightbox Maker",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "min_host_version": "0.75.0",
   "description": "3D-printable backlit LED lightbox and signage generator with live LED strip & power estimation: multi-part shells, snap-fit faceplates, raised lettering, custom profile enclosures, and LED clip rails.",
   "capabilities": [
@@ -11,6 +11,9 @@
     "user-storage@0.1",
     "dialog@0.1"
   ],
+  "updates": {
+    "github": "Hainlein4711/solidcraft-lightbox-maker"
+  },
   "runtime": {
     "module": "lightbox-maker.wasm",
     "data_format": 1,
@@ -58,7 +61,8 @@
               "default": "GLOW",
               "minLength": 1,
               "maxLength": 32,
-              "x-solidcraft-section": "Lettering"
+              "x-solidcraft-section": "Lettering",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-lightbox-maker#readme"
             },
             "font": {
               "type": "string",
@@ -148,7 +152,8 @@
               "maximum": 16.0,
               "x-solidcraft-section": "Housing"
             }
-          }
+          },
+          "x-solidcraft-submit-label": "Create Lettering Lightbox"
         }
       },
       {
@@ -167,12 +172,25 @@
               "title": "Outline shape",
               "default": "hex",
               "oneOf": [
-                { "const": "rounded-rect", "title": "Rounded square" },
-                { "const": "hex", "title": "Hexagon" },
-                { "const": "oct", "title": "Octagon" },
-                { "const": "circle-poly", "title": "Round" }
+                {
+                  "const": "rounded-rect",
+                  "title": "Rounded square"
+                },
+                {
+                  "const": "hex",
+                  "title": "Hexagon"
+                },
+                {
+                  "const": "oct",
+                  "title": "Octagon"
+                },
+                {
+                  "const": "circle-poly",
+                  "title": "Round"
+                }
               ],
-              "x-solidcraft-section": "Housing"
+              "x-solidcraft-section": "Housing",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-lightbox-maker#readme"
             },
             "size_mm": {
               "type": "number",
@@ -228,7 +246,8 @@
               "maximum": 16.0,
               "x-solidcraft-section": "Housing"
             }
-          }
+          },
+          "x-solidcraft-submit-label": "Create Shape Lightbox"
         }
       },
       {
@@ -245,9 +264,12 @@
               "type": "array",
               "title": "Closed sketch profile",
               "minItems": 1,
-              "items": { "type": "object" },
+              "items": {
+                "type": "object"
+              },
               "x-solidcraft-selection": "profile",
-              "x-solidcraft-section": "Profile"
+              "x-solidcraft-section": "Profile",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-lightbox-maker#readme"
             },
             "depth_mm": {
               "type": "number",
@@ -286,7 +308,10 @@
               "x-solidcraft-section": "Print Walls"
             }
           },
-          "required": ["profiles"]
+          "required": [
+            "profiles"
+          ],
+          "x-solidcraft-submit-label": "Create Sketch Lightbox"
         }
       },
       {
@@ -306,7 +331,8 @@
               "default": 120.0,
               "minimum": 40.0,
               "maximum": 300.0,
-              "x-solidcraft-section": "Rail"
+              "x-solidcraft-section": "Rail",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-lightbox-maker#readme"
             },
             "strip_width_mm": {
               "type": "number",
@@ -343,7 +369,8 @@
               "maximum": 8,
               "x-solidcraft-section": "Rail"
             }
-          }
+          },
+          "x-solidcraft-submit-label": "Create LED Strip Clip Rail"
         }
       },
       {
@@ -353,7 +380,8 @@
           "type": "object",
           "title": "Edit Last Lightbox",
           "x-solidcraft-icon": "icons/edit-last.svg",
-          "properties": {}
+          "properties": {},
+          "x-solidcraft-submit-label": "Edit Last Lightbox"
         }
       }
     ]

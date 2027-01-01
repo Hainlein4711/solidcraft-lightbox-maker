@@ -18,6 +18,13 @@
 
 - SolidCraft 0.75.0 or newer
 
+
+## Works well with
+
+- [SVG Vector Importer](https://workshop.solidcraft.io/plugin/hainlein/svg-import)
+- [Enclosures](https://workshop.solidcraft.io/plugin/hainlein/enclosures)
+- [FDM Toolkit](https://workshop.solidcraft.io/plugin/hainlein/fdm-toolkit)
+
 ## License
 
 Dual-licensed under MIT OR Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE`).
