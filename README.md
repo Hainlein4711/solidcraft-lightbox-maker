@@ -14,7 +14,7 @@
 
 | Command | Purpose |
 | --- | --- |
-| **Lettering Lightbox** | Backlit signage housing with custom lettering, font picker, rear cable notch, and separate diffuser faceplate |
+| **Lettering Lightbox** | Backlit signage housing with custom lettering that is made smaller when it is wider than the faceplate, font picker, rear cable notch, and separate diffuser faceplate |
 | **Shape Lightbox** | Parametric hexagon, octagon, round, or rounded-square lightbox shell + faceplate |
 | **Sketch Lightbox** | Turns any selected closed sketch profile into a two-part printable lightbox shell and faceplate |
 | **LED Strip Clip Rail** | Snap-in mounting channel with retention lips for 5–22 mm LED strips |

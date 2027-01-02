@@ -1,7 +1,7 @@
 {
   "id": "lightbox-maker",
   "name": "Lightbox Maker",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "min_host_version": "0.80.0",
   "description": "3D-printable backlit LED lightbox and signage generator with live LED strip & power estimation: multi-part shells, snap-fit faceplates, raised lettering, custom profile enclosures, and LED clip rails.",
   "capabilities": [
@@ -24,6 +24,7 @@
       "sketch.rectangle.rounded",
       "sketch.polygon.inscribed",
       "sketch.text",
+      "sketch.edit_text",
       "solid.extrude",
       "solid.box",
       "solid.cylinder",
@@ -78,6 +79,7 @@
             "font_size_mm": {
               "type": "number",
               "title": "Letter height",
+              "description": "Made smaller when the lettering is wider than the faceplate",
               "unit": "mm",
               "default": 44.0,
               "minimum": 14.0,

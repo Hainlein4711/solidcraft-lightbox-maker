@@ -89,6 +89,24 @@ pub fn text_request(params: &Value) -> Result<TextLightboxRequest, PlanError> {
     })
 }
 
+/// How far the faceplate stays inside the box's outline.
+fn face_inset(r: &TextLightboxRequest) -> f64 {
+    (r.wall_mm * 0.6).max(1.0)
+}
+
+/// The width lettering may take: the faceplate less 3 mm on each side.
+pub fn text_room(r: &TextLightboxRequest) -> f64 {
+    r.width_mm - 2.0 * (face_inset(r) + 3.0)
+}
+
+/// The letter height that fits lettering of the size in `sketch.text`'s reply into `max_width`,
+/// down to 0.1 mm, or none when it fits as it is.
+pub fn fitting_height(call: &Value, reply: &Value, max_width: f64) -> Option<f64> {
+    let width = reply["size"]["width"].as_f64()?;
+    let height = call["height"].as_f64()?;
+    (width > max_width).then(|| ((height * max_width / width * 10.0).floor() / 10.0).max(0.1))
+}
+
 pub fn text_steps(r: &TextLightboxRequest, x0: f64) -> Vec<Step> {
     let mut steps = vec![
         // Sketch 0: outer shell outline
@@ -149,7 +167,7 @@ pub fn text_steps(r: &TextLightboxRequest, x0: f64) -> Vec<Step> {
     }
 
     // Sketch 1: faceplate at z = depth_mm
-    let inset = (r.wall_mm * 0.6).max(1.0);
+    let inset = face_inset(r);
     let face_radius = (r.corner_radius_mm - inset).max(1.0);
     steps.extend([
         xy_sketch_step([x0, 0.0, r.depth_mm]),
@@ -458,9 +476,10 @@ pub fn glow(params: &Value, faceplate: &str) -> Result<Option<Value>, PlanError>
     })))
 }
 
-pub fn text_reply(r: &TextLightboxRequest, names: &[String]) -> Value {
+pub fn text_reply(r: &TextLightboxRequest, names: &[String], letter_height_mm: f64) -> Value {
     json!({
         "bodies": names,
+        "letter_height_mm": round(letter_height_mm),
         "lettering": r.lettering,
         "width_mm": round(r.width_mm),
         "height_mm": round(r.height_mm),

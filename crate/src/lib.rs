@@ -118,7 +118,18 @@ mod component {
         }
     }
 
-    fn run_steps(steps: &[Step], mut names: Vec<String>) -> Result<Vec<String>, PluginError> {
+    fn run_steps(steps: &[Step], names: Vec<String>) -> Result<Vec<String>, PluginError> {
+        Ok(run_steps_fitting(steps, names, f64::INFINITY)?.0)
+    }
+
+    /// Runs the steps with lettering wider than `max_width` made smaller. Also gives the letter
+    /// height used, when that is not the one asked for.
+    fn run_steps_fitting(
+        steps: &[Step],
+        mut names: Vec<String>,
+        max_width: f64,
+    ) -> Result<(Vec<String>, Option<f64>), PluginError> {
+        let mut fitted = None;
         let mut sketches: Vec<Value> = Vec::new();
         for step in steps {
             let mut call = step.params.clone();
@@ -129,6 +140,14 @@ mod component {
                 call["targets"] = json!([target]);
             }
             let reply = commands::run(step.command, &call.to_string())?;
+            if step.command == "sketch.text" {
+                let text = parse(&reply)?;
+                if let Some(height) = lightbox::fitting_height(&call, &text, max_width) {
+                    let edit = json!({"link": text["link"], "height": height});
+                    commands::run("sketch.edit_text", &edit.to_string())?;
+                    fitted = Some(height);
+                }
+            }
             if step.command == common::SKETCH_CREATE {
                 let id = common::sketch_id(&parse(&reply)?)
                     .ok_or_else(|| invalid("reply", "sketch.create gave no sketch id"))?;
@@ -140,7 +159,7 @@ mod component {
                 *slot = created(&reply, slot);
             }
         }
-        Ok(names)
+        Ok((names, fitted))
     }
 
     fn origin() -> Result<f64, PluginError> {
@@ -151,12 +170,13 @@ mod component {
     fn run_text_lightbox(params: &Value) -> Result<String, PluginError> {
         let r = lightbox::text_request(params).map_err(from_plan)?;
         let x = origin()?;
-        let names = run_steps(
+        let (names, fitted) = run_steps_fitting(
             &lightbox::text_steps(&r, x),
             vec!["Lightbox Shell".into(), "Lightbox Faceplate".into()],
+            lightbox::text_room(&r),
         )?;
         light(params, &names)?;
-        Ok(lightbox::text_reply(&r, &names).to_string())
+        Ok(lightbox::text_reply(&r, &names, fitted.unwrap_or(r.font_size_mm)).to_string())
     }
 
     fn run_shape_lightbox(params: &Value) -> Result<String, PluginError> {
@@ -255,6 +275,19 @@ mod tests {
         let req = lightbox::text_request(&json!({})).unwrap();
         let steps = lightbox::text_steps(&req, 0.0);
         assert_eq!(steps.len(), 14);
+    }
+
+    #[test]
+    fn lettering_wider_than_the_faceplate_gets_smaller() {
+        let call = json!({"height": 44.0});
+        let wide = json!({"size": {"width": 192.0, "height": 45.0}});
+        // 44 * 171.12 / 192 = 39.215
+        let req = lightbox::text_request(&json!({})).unwrap();
+        let room = lightbox::text_room(&req);
+        assert!((room - 171.12).abs() < 1e-9);
+        assert_eq!(lightbox::fitting_height(&call, &wide, room), Some(39.2));
+        assert_eq!(lightbox::fitting_height(&call, &wide, 192.0), None);
+        assert_eq!(lightbox::fitting_height(&call, &json!({}), room), None);
     }
 
     #[test]
