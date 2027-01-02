@@ -12,11 +12,11 @@
   "expect": {
     "model": {
       "body_count": 2,
+      "total": { "volume_mm3": 70515.61005 },
       "bodies": [
-        { "closed": true },
-        { "closed": true }
+        { "closed": true, "bbox": {"min": [-1.2, -1.2, 0], "max": [141.2, 91.2, 30]} },
+        { "closed": true, "bbox": {"min": [0, 0, 30], "max": [140, 90, 31.2]} }
       ]
-    },
-    "tolerance": 0.5
+    }
   }
 }
