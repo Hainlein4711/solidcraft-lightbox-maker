@@ -1,15 +1,16 @@
 {
   "id": "lightbox-maker",
   "name": "Lightbox Maker",
-  "version": "0.3.0",
-  "min_host_version": "0.78.0",
+  "version": "0.4.0",
+  "min_host_version": "0.80.0",
   "description": "3D-printable backlit LED lightbox and signage generator with live LED strip & power estimation: multi-part shells, snap-fit faceplates, raised lettering, custom profile enclosures, and LED clip rails.",
   "capabilities": [
     "commands@0.2",
     "forms@0.1",
     "storage@0.1",
     "user-storage@0.1",
-    "dialog@0.1"
+    "dialog@0.1",
+    "undo-own@0.1"
   ],
   "updates": {
     "github": "Hainlein4711/solidcraft-lightbox-maker"
@@ -29,7 +30,8 @@
       "appearance.assign",
       "inspect.measure",
       "view.fit",
-      "plugin.preview"
+      "plugin.preview",
+      "plugin.undo_own"
     ],
     "ribbon_groups": [
       {
@@ -40,7 +42,8 @@
           "shape-lightbox",
           "sketch-lightbox",
           "led-clip-rail",
-          "edit-last"
+          "edit-last",
+          "replace-last"
         ]
       }
     ],
@@ -500,6 +503,17 @@
             }
           },
           "x-solidcraft-submit-label": "Create LED Strip Clip Rail"
+        }
+      },
+      {
+        "name": "replace-last",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Replace Last Lightbox",
+          "x-solidcraft-icon": "icons/edit-last.svg",
+          "properties": {},
+          "x-solidcraft-submit-label": "Replace Last Lightbox"
         }
       },
       {

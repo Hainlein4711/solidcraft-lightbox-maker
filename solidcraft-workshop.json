@@ -3,9 +3,9 @@
   "id": "lightbox-maker",
   "name": "Lightbox Maker",
   "kind": "plugin",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "licence": "Apache-2.0",
-  "min_app_version": "0.78.0",
+  "min_app_version": "0.80.0",
   "summary": "3D-printable backlit LED lightbox generator: multi-part shells, diffuser faceplates, raised lettering, custom profile housings, and LED clip rails.",
   "description": "README.md",
   "category": "hobby",
@@ -22,7 +22,7 @@
   "permissions": [],
   "files": [
     {
-      "asset": "lightbox-maker-0.3.0.zip",
+      "asset": "lightbox-maker-0.4.0.zip",
       "role": "package"
     },
     {
