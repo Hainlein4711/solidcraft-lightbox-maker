@@ -20,9 +20,13 @@
 | **LED Strip Clip Rail** | Snap-in mounting channel with retention lips for 5–22 mm LED strips |
 | **Edit Last Lightbox** | Reopens the last Lightbox Maker dialog pre-filled with your previous parameters |
 
+## Light preview
+
+The three lightbox dialogs have a **Light preview** field. Pick an LED colour and the faceplate is shown glowing in it in the 3D view. The preview changes only the look of the faceplate, not its geometry. It does not calculate brightness, hot spots or how much light the material lets through. Leave it **Off** for the standard look.
+
 ## Requirements
 
-- SolidCraft 0.75.0 or newer
+- SolidCraft 0.78.0 or newer
 
 
 ## Works well with

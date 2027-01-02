@@ -1,8 +1,8 @@
 {
   "id": "lightbox-maker",
   "name": "Lightbox Maker",
-  "version": "0.2.1",
-  "min_host_version": "0.75.0",
+  "version": "0.3.0",
+  "min_host_version": "0.78.0",
   "description": "3D-printable backlit LED lightbox and signage generator with live LED strip & power estimation: multi-part shells, snap-fit faceplates, raised lettering, custom profile enclosures, and LED clip rails.",
   "capabilities": [
     "commands@0.2",
@@ -26,6 +26,7 @@
       "solid.extrude",
       "solid.box",
       "solid.cylinder",
+      "appearance.assign",
       "inspect.measure",
       "view.fit",
       "plugin.preview"
@@ -151,6 +152,47 @@
               "minimum": 0.0,
               "maximum": 16.0,
               "x-solidcraft-section": "Housing"
+            },
+            "light_preview": {
+              "type": "string",
+              "title": "Light preview",
+              "description": "Shows the faceplate lit from behind. Changes the look only, not the part.",
+              "default": "off",
+              "oneOf": [
+                {
+                  "const": "off",
+                  "title": "Off"
+                },
+                {
+                  "const": "warm-white",
+                  "title": "Warm white"
+                },
+                {
+                  "const": "neutral-white",
+                  "title": "Neutral white"
+                },
+                {
+                  "const": "cool-white",
+                  "title": "Cool white"
+                },
+                {
+                  "const": "red",
+                  "title": "Red"
+                },
+                {
+                  "const": "amber",
+                  "title": "Amber"
+                },
+                {
+                  "const": "green",
+                  "title": "Green"
+                },
+                {
+                  "const": "blue",
+                  "title": "Blue"
+                }
+              ],
+              "x-solidcraft-section": "Preview"
             }
           },
           "x-solidcraft-submit-label": "Create Lettering Lightbox"
@@ -245,6 +287,47 @@
               "minimum": 0.0,
               "maximum": 16.0,
               "x-solidcraft-section": "Housing"
+            },
+            "light_preview": {
+              "type": "string",
+              "title": "Light preview",
+              "description": "Shows the faceplate lit from behind. Changes the look only, not the part.",
+              "default": "off",
+              "oneOf": [
+                {
+                  "const": "off",
+                  "title": "Off"
+                },
+                {
+                  "const": "warm-white",
+                  "title": "Warm white"
+                },
+                {
+                  "const": "neutral-white",
+                  "title": "Neutral white"
+                },
+                {
+                  "const": "cool-white",
+                  "title": "Cool white"
+                },
+                {
+                  "const": "red",
+                  "title": "Red"
+                },
+                {
+                  "const": "amber",
+                  "title": "Amber"
+                },
+                {
+                  "const": "green",
+                  "title": "Green"
+                },
+                {
+                  "const": "blue",
+                  "title": "Blue"
+                }
+              ],
+              "x-solidcraft-section": "Preview"
             }
           },
           "x-solidcraft-submit-label": "Create Shape Lightbox"
@@ -267,7 +350,12 @@
               "items": {
                 "type": "object"
               },
-              "x-solidcraft-selection": "profile",
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "profile"
+                ]
+              },
               "x-solidcraft-section": "Profile",
               "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-lightbox-maker#readme"
             },
@@ -306,6 +394,47 @@
               "minimum": 0.8,
               "maximum": 3.5,
               "x-solidcraft-section": "Print Walls"
+            },
+            "light_preview": {
+              "type": "string",
+              "title": "Light preview",
+              "description": "Shows the faceplate lit from behind. Changes the look only, not the part.",
+              "default": "off",
+              "oneOf": [
+                {
+                  "const": "off",
+                  "title": "Off"
+                },
+                {
+                  "const": "warm-white",
+                  "title": "Warm white"
+                },
+                {
+                  "const": "neutral-white",
+                  "title": "Neutral white"
+                },
+                {
+                  "const": "cool-white",
+                  "title": "Cool white"
+                },
+                {
+                  "const": "red",
+                  "title": "Red"
+                },
+                {
+                  "const": "amber",
+                  "title": "Amber"
+                },
+                {
+                  "const": "green",
+                  "title": "Green"
+                },
+                {
+                  "const": "blue",
+                  "title": "Blue"
+                }
+              ],
+              "x-solidcraft-section": "Preview"
             }
           },
           "required": [

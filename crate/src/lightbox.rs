@@ -33,7 +33,8 @@ pub struct ShapeLightboxRequest {
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct SketchLightboxRequest {
-    pub sketch: String,
+    pub sketch: Value,
+    pub profiles: Vec<u64>,
     pub depth_mm: f64,
     pub wall_mm: f64,
     pub back_mm: f64,
@@ -368,7 +369,7 @@ pub fn shape_steps(r: &ShapeLightboxRequest, x0: f64) -> Vec<Step> {
 }
 
 pub fn sketch_request(params: &Value) -> Result<SketchLightboxRequest, PlanError> {
-    let sketch = selection_sketch(params, "profiles")?;
+    let (sketch, profiles) = selection_sketch(params, "profiles")?;
     let depth_mm = number(params, "depth_mm", 30.0, (15.0, 80.0))?;
     let wall_mm = number(params, "wall_mm", 2.4, (1.6, 6.0))?;
     let back_mm = number(params, "back_mm", 2.0, (1.2, 5.0))?;
@@ -383,6 +384,7 @@ pub fn sketch_request(params: &Value) -> Result<SketchLightboxRequest, PlanError
 
     Ok(SketchLightboxRequest {
         sketch,
+        profiles,
         depth_mm,
         wall_mm,
         back_mm,
@@ -391,7 +393,7 @@ pub fn sketch_request(params: &Value) -> Result<SketchLightboxRequest, PlanError
 }
 
 pub fn sketch_steps(r: &SketchLightboxRequest) -> Vec<Step> {
-    vec![
+    let mut steps = vec![
         Step {
             command: "solid.extrude",
             params: json!({
@@ -427,7 +429,33 @@ pub fn sketch_steps(r: &SketchLightboxRequest) -> Vec<Step> {
             part: 1,
             creates: true,
         },
-    ]
+    ];
+    if !r.profiles.is_empty() {
+        for step in &mut steps {
+            step.params["profiles"] = json!(r.profiles);
+        }
+    }
+    steps
+}
+
+/// The look of a faceplate lit from behind, or none while the preview is off.
+pub fn glow(params: &Value, faceplate: &str) -> Result<Option<Value>, PlanError> {
+    let lights = ["off", "warm-white", "neutral-white", "cool-white", "red", "amber", "green", "blue"];
+    let color = match choice(params, "light_preview", "off", &lights)?.as_str() {
+        "warm-white" => "#ffd6a1",
+        "neutral-white" => "#fff3e0",
+        "cool-white" => "#dfeaff",
+        "red" => "#ff3b30",
+        "amber" => "#ffa21a",
+        "green" => "#3ddc5a",
+        "blue" => "#3a7bff",
+        _ => return Ok(None),
+    };
+    Ok(Some(json!({
+        "bodies": [faceplate],
+        "color": color,
+        "emissive": {"color": color, "strength": 1.0},
+    })))
 }
 
 pub fn text_reply(r: &TextLightboxRequest, names: &[String]) -> Value {

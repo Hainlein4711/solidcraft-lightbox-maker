@@ -145,6 +145,7 @@ mod component {
             &lightbox::text_steps(&r, x),
             vec!["Lightbox Shell".into(), "Lightbox Faceplate".into()],
         )?;
+        light(params, &names)?;
         Ok(lightbox::text_reply(&r, &names).to_string())
     }
 
@@ -155,6 +156,7 @@ mod component {
             &lightbox::shape_steps(&r, x),
             vec!["Lightbox Shell".into(), "Lightbox Faceplate".into()],
         )?;
+        light(params, &names)?;
         Ok(lightbox::shape_reply(&r, &names).to_string())
     }
 
@@ -167,7 +169,17 @@ mod component {
                 "Sketch Lightbox Faceplate".into(),
             ],
         )?;
+        light(params, &names)?;
         Ok(lightbox::sketch_reply(&r, &names).to_string())
+    }
+
+    /// Lights the faceplate, the second body, when the preview is on.
+    fn light(params: &Value, names: &[String]) -> Result<(), PluginError> {
+        let faceplate = names.get(1).map(String::as_str).unwrap_or_default();
+        if let Some(look) = lightbox::glow(params, faceplate).map_err(from_plan)? {
+            commands::run("appearance.assign", &look.to_string())?;
+        }
+        Ok(())
     }
 
     fn run_led_clip_rail(params: &Value) -> Result<String, PluginError> {
@@ -247,6 +259,35 @@ mod tests {
         let req = lightbox::sketch_request(&json!({"profiles": [{"sketch": "Sketch1"}]})).unwrap();
         let steps = lightbox::sketch_steps(&req);
         assert_eq!(steps.len(), 3);
+    }
+
+    #[test]
+    fn sketch_lightbox_takes_the_picks_the_app_sends() {
+        let picks = json!({"profiles": [
+            {"type": "profile", "sketch": 2, "index": 1},
+            {"type": "profile", "sketch": 2, "index": 3}
+        ]});
+        let steps = lightbox::sketch_steps(&lightbox::sketch_request(&picks).unwrap());
+        for step in &steps {
+            assert_eq!(step.params["sketch"], 2);
+            assert_eq!(step.params["profiles"], json!([1, 3]));
+        }
+        // a sketch named without an index is used whole
+        let whole = lightbox::sketch_request(&json!({"profiles": ["Sketch1"]})).unwrap();
+        assert!(lightbox::sketch_steps(&whole)[0].params.get("profiles").is_none());
+        let two = json!({"profiles": [{"sketch": 1, "index": 0}, {"sketch": 2, "index": 0}]});
+        assert!(lightbox::sketch_request(&two).is_err());
+    }
+
+    #[test]
+    fn light_preview_is_off_by_default_and_glows_in_the_picked_colour() {
+        assert!(lightbox::glow(&json!({}), "Faceplate").unwrap().is_none());
+        assert!(lightbox::glow(&json!({"light_preview": "off"}), "Faceplate").unwrap().is_none());
+        assert!(lightbox::glow(&json!({"light_preview": "plaid"}), "Faceplate").is_err());
+        let warm = lightbox::glow(&json!({"light_preview": "warm-white"}), "Faceplate").unwrap().unwrap();
+        assert_eq!(warm["bodies"], json!(["Faceplate"]));
+        assert_eq!(warm["emissive"]["color"], warm["color"]);
+        assert!(warm["emissive"]["strength"].as_f64().unwrap() > 0.0);
     }
 
     #[test]

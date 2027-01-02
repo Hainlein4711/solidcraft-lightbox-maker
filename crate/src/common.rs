@@ -129,28 +129,31 @@ pub fn choice(
     }
 }
 
-pub fn selection_sketch(params: &Value, key: &'static str) -> Result<String, PlanError> {
+/// The sketch of the picked profiles and their indices in it. The app sends the sketch's id;
+/// a script may name it, and without an index the whole sketch is meant.
+pub fn selection_sketch(params: &Value, key: &'static str) -> Result<(Value, Vec<u64>), PlanError> {
     let arr = params
         .get(key)
         .and_then(Value::as_array)
         .ok_or_else(|| field(key, "select at least one closed profile"))?;
+    let named = |v: &Value| v.is_u64() || v.as_str().is_some_and(|s| !s.is_empty());
+    let mut sketch: Option<Value> = None;
+    let mut indices = Vec::new();
     for item in arr {
-        if let Some(s) = item.as_str()
-            && !s.is_empty()
-        {
-            return Ok(s.to_string());
+        let found = if item.is_string() {
+            Some(item)
+        } else {
+            ["sketch", "sketch_name", "name", "id"].iter().find_map(|k| item.get(*k).filter(|v| named(v)))
+        };
+        let Some(found) = found.filter(|v| named(v)) else { continue };
+        if sketch.get_or_insert_with(|| found.clone()) != found {
+            return Err(field(key, "pick profiles of one sketch only"));
         }
-        if let Some(obj) = item.as_object() {
-            for k in ["sketch", "sketch_name", "name", "id"] {
-                if let Some(s) = obj.get(k).and_then(Value::as_str)
-                    && !s.is_empty()
-                {
-                    return Ok(s.to_string());
-                }
-            }
-        }
+        indices.extend(item.get("index").and_then(Value::as_u64));
     }
-    Err(field(key, "select at least one closed profile"))
+    sketch
+        .map(|s| (s, indices))
+        .ok_or_else(|| field(key, "select at least one closed profile"))
 }
 
 pub fn max_x(measure: &Value) -> Option<f64> {
